@@ -1,0 +1,17 @@
+name: Ping Supabase to Prevent Pausing
+
+on:
+  schedule:
+    # รันทุกวันจันทร์ และ วันพฤหัสบดี เวลา 09:00 UTC (16:00 น. เวลาไทย)
+    - cron: '0 9 * * 1,4'
+  workflow_dispatch: # กดปุ่มรันทดสอบเองได้จากหน้าเว็บ
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -i -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/" \
+          -H "apikey: ${{ secrets.SUPABASE_KEY }}" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_KEY }}"
